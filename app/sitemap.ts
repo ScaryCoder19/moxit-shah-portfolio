@@ -3,10 +3,7 @@ import { siteUrl } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/work/olist`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }

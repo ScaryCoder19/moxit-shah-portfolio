@@ -1,6 +1,12 @@
 # Moxit Shah — Personal Portfolio
 
-Next.js 16 (App Router) + React 19 + TypeScript single-page portfolio for web development and data analytics. The navigation bar highlights the section you're viewing as you scroll; old routes (`/work`, `/experience`, `/contact`) permanently redirect to `/#work`, `/#experience`, and `/#contact` via `next.config.ts`.
+Next.js 16 (App Router) + React 19 + TypeScript single-page portfolio positioned for **Data Analyst / BI** roles, with web development as a secondary skill. A dedicated Olist Command Center case study lives at `/work/olist`.
+
+- Navigation links use `/#section` so they work from both the home page and the case study; the active section is highlighted with `aria-current="location"`.
+- Old routes (`/work`, `/experience`, `/contact`) permanently redirect to `/#work`, `/#experience`, and `/#contact` via `next.config.ts`.
+- On screens ≤700px the navigation becomes a fixed bottom bar (`backdrop-filter` is disabled on the header so `position: fixed` is not trapped).
+- Self-hosted `Bricolage_Grotesque` is applied via `font.variable` on `<html>`, defining `--font-display`.
+- The top scroll-progress bar only renders when `animation-timeline: scroll()` is supported and reduced motion is not requested. There is no decorative animation.
 
 ## Getting started
 
@@ -25,15 +31,21 @@ Open [http://localhost:3000](http://localhost:3000).
 
 All site content lives in **`lib/data.ts`** — no need to edit components.
 
-Before publishing, replace the `TODO` items there:
+- **Hero** — name, "Data Analyst / BI" headline, "Web development" secondary line, and Projects / Résumé / Contact buttons.
+- **Olist Command Center** — featured block on the home page lists the three report pages (`Business Overview`, `Delivery & Reviews`, `Sellers & Customers`) and links to `/work/olist`. The case study renders `question`, `data`, `model` (model/DAX), `findings`, and `decisions` only when real material is added to `olistCaseStudy`; empty sections are hidden rather than showing placeholders.
+- **Smaller project cards** — Expense Ledger and Local Music Player show problem, features, stack, and GitHub link.
+- **Highlights** — derived from `roles` and the project count; missing items are omitted.
 
-1. **`site.email`** — switch to a name-based professional address.
-2. **`site.linkedin`** — add your LinkedIn profile URL.
-3. **`site.photo`** — add a headshot as `public/photo.jpg` and set `photo: "/photo.jpg"`.
-4. **`site.resume`** — currently a copy of `D:\Moxit_Shah_Resume.pdf`; replace `public/resume.pdf` with your latest tailored résumé.
-5. **Olist Command Center** — add a screenshot (`public/olist.png`, set `image` and `imageAlt`). Its source link already points to `ScaryCoder19/PowerBI`.
-6. **Experience** — add exact dates (`period`) and measurable outcomes where available.
-7. **`NEXT_PUBLIC_SITE_URL`** — set your production origin (e.g. `https://yourdomain.com`) so canonical URLs, Open Graph, `robots.txt`, and `sitemap.xml` point to the right domain. On Vercel, `VERCEL_URL` is used automatically as a fallback.
+Before publishing, supply these missing items in `lib/data.ts` (none are fabricated in the UI):
+
+1. **Olist case study material**: `question`, `model` (model/DAX), `findings`, `decisions`.
+2. **Olist screenshot**: add `public/olist.png` and set `image` / `imageAlt` on `featuredProject`.
+3. **`site.linkedin`** — add your LinkedIn profile URL.
+4. **`site.email`** — switch to a name-based professional address.
+5. **`site.photo`** — optional headshot (`public/photo.jpg`, then `photo: "/photo.jpg"`); without it the profile spans full width.
+6. **`site.resume`** — currently a copy of `D:\Moxit_Shah_Resume.pdf`; replace `public/resume.pdf` with your latest tailored résumé.
+7. **Experience dates** — add `period` where applicable.
+8. **`NEXT_PUBLIC_SITE_URL`** — set your production origin (e.g. `https://yourdomain.com`) for canonical URLs, Open Graph, `robots.txt`, and `sitemap.xml`. On Vercel, `VERCEL_URL` is used as a fallback.
 
 ## Assets
 
