@@ -1,9 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
 import CopyEmail from "./CopyEmail";
-import Name from "./Name";
-import { education, highlights, projects, roles, site, skillGroups } from "@/lib/data";
+import {
+  education,
+  featuredProject,
+  highlights,
+  olistCaseStudy,
+  projects,
+  roles,
+  site,
+  skillGroups,
+} from "@/lib/data";
 
-const MARQUEE = "Web development ✦ Data analytics ✦ Power BI ✦ JavaScript ✦ ";
+const BAND_TEXT = "Data analytics ✦ Power BI ✦ DAX ✦ Web development ✦ JavaScript ✦";
 
 export default function Home() {
   return (
@@ -11,28 +20,43 @@ export default function Home() {
       {/* Overview */}
       <div id="overview">
         <header className="hero">
-          <span className="badge">{site.availability}</span>
-          <Name />
-          <p className="hero__tagline">{site.tagline}</p>
-          <p className="hero__lead">
-            {site.role} based in {site.location}. I turn messy data into clear dashboards and build
-            practical, thoughtful browser interfaces.
-          </p>
-          <div className="actions">
-            <a className="btn btn--primary" href="#work">
-              See selected work
-            </a>
-            <a className="btn btn--ghost" href="#contact">
-              Get in touch
-            </a>
+          <div className="hero__main">
+            <span className="badge">{site.availability}</span>
+            <h1 className="hero__name">{site.name}</h1>
+            <p className="hero__headline">Data Analyst / BI</p>
+            <p className="hero__secondary">Web development</p>
+            <div className="actions">
+              <Link className="btn btn--primary" href="/#work">
+                Projects
+              </Link>
+              {site.resume && (
+                <a className="btn" href={site.resume} download>
+                  Résumé
+                </a>
+              )}
+              <Link className="btn btn--ghost" href="/#contact">
+                Contact
+              </Link>
+            </div>
           </div>
+
+          <aside className="hero__aside" aria-label="At a glance">
+            <span className="eyebrow">Focus</span>
+            <p>
+              Turning e-commerce data into readable Power BI reports, and building browser tools
+              alongside.
+            </p>
+            <ul className="tags">
+              {skillGroups[0]?.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="hero__location">{site.location}</p>
+          </aside>
         </header>
 
         <div className="band" aria-hidden="true">
-          <div className="band__track">
-            <p>{MARQUEE}</p>
-            <p>{MARQUEE}</p>
-          </div>
+          <p>{BAND_TEXT}</p>
         </div>
 
         <section className="section" aria-labelledby="profile-heading">
@@ -43,8 +67,8 @@ export default function Home() {
             </div>
           </div>
           <div className="grid">
-            <div className="photo card rise">
-              {site.photo ? (
+            {site.photo && (
+              <div className="photo card">
                 <Image
                   src={site.photo}
                   alt={`Portrait of ${site.name}`}
@@ -52,27 +76,18 @@ export default function Home() {
                   sizes="(max-width: 900px) 100vw, 33vw"
                   priority
                 />
-              ) : (
-                <span className="photo__monogram" aria-hidden="true">
-                  {site.initials}
-                </span>
-              )}
-            </div>
-            <div className="card card--wide rise">
-              <h3>Engineering student building for the web and working with data.</h3>
+              </div>
+            )}
+            <div className={`card ${site.photo ? "card--wide" : "card--full"}`}>
               <p>
-                I am an engineering student at SVIT Vasad, working across web development and data
-                analytics. I completed a web development internship at SAM AI Technologies and led
+                I am an engineering student at SVIT Vasad working across data analytics and web
+                development. I completed a web development internship at SAM AI Technologies and led
                 promotion teams for Prakarsh.
               </p>
-              <p>
-                My focus is on practical tools: dashboards that answer real questions and browser
-                apps that keep things simple and private.
-              </p>
               <div className="actions profile__actions">
-                <a className="text-link" href="#experience">
+                <Link className="text-link" href="/#experience">
                   Experience &amp; skills →
-                </a>
+                </Link>
                 {site.resume && (
                   <a className="text-link" href={site.resume} download>
                     Download résumé ↓
@@ -81,12 +96,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-
-        <section className="section" aria-label="Highlights">
-          <div className="grid">
+          <div className="grid stats stats--section">
             {highlights.map(({ value, label }) => (
-              <div className="card stat rise" key={label}>
+              <div className="card stat" key={label}>
                 <b>{value}</b>
                 <span>{label}</span>
               </div>
@@ -103,66 +115,102 @@ export default function Home() {
             <h2 id="work-heading">Selected work</h2>
           </div>
         </div>
-        <p className="page-lead">
-          Projects spanning data visualisation and browser-based tools. Each one is built to solve a
-          concrete problem with a clean, usable interface.
-        </p>
 
-        <div className="projects">
+        <article className={`card feature${featuredProject.image ? "" : " feature--plain"}`}>
+          {featuredProject.image && (
+            <div className="feature__media">
+              <Image
+                src={featuredProject.image}
+                alt={featuredProject.imageAlt ?? `${featuredProject.name} screenshot`}
+                fill
+                sizes="(max-width: 900px) 100vw, 55vw"
+              />
+            </div>
+          )}
+          <div className="feature__body">
+            <span className="eyebrow">{featuredProject.kind} · Featured</span>
+            <h3>{featuredProject.name}</h3>
+            <p className="feature__problem">{featuredProject.problem}</p>
+            <ol className="feature__pages">
+              {olistCaseStudy.pages.map((page, index) => (
+                <li key={page}>
+                  <span className="feature__page-num" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <span>{page}</span>
+                </li>
+              ))}
+            </ol>
+            <ul className="tags" aria-label="Technologies">
+              {featuredProject.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="actions">
+              <Link className="btn btn--primary" href="/work/olist">
+                Read case study →
+              </Link>
+              {featuredProject.source && (
+                <a
+                  className="btn btn--ghost"
+                  href={featuredProject.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View source ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+
+        <div className="project-grid">
           {projects.map((project) => (
-            <article className="project rise" key={project.slug}>
-              <div className="project__media">
-                {project.image ? (
+            <article className="card mini-project" key={project.slug}>
+              {project.image && (
+                <div className="mini-project__media">
                   <Image
                     src={project.image}
                     alt={project.imageAlt ?? `${project.name} screenshot`}
                     fill
-                    sizes="(max-width: 900px) 100vw, 55vw"
+                    sizes="(max-width: 900px) 100vw, 45vw"
                   />
-                ) : (
-                  <div className="project__placeholder">
-                    <b>{project.name}</b>
-                    <span>Screenshot coming soon</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="project__body">
+                </div>
+              )}
+              <div className="mini-project__body">
                 <span className="eyebrow">{project.kind}</span>
                 <h3>{project.name}</h3>
-                <p>{project.summary}</p>
-                <ul className="project__highlights">
-                  {project.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <ul className="tags" aria-label="Technologies">
+                <dl className="project__story">
+                  <dt>Problem</dt>
+                  <dd>{project.problem}</dd>
+                  {project.features && project.features.length > 0 && (
+                    <>
+                      <dt>Features</dt>
+                      <dd>
+                        <ul className="feature-list">
+                          {project.features.map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </>
+                  )}
+                </dl>
+                <ul className="tags" aria-label="Stack">
                   {project.stack.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <div className="actions">
-                  {project.source && (
-                    <a
-                      className="btn btn--primary"
-                      href={project.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View source ↗
-                    </a>
-                  )}
-                  {project.live && (
-                    <a
-                      className="btn"
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live demo ↗
-                    </a>
-                  )}
-                </div>
+                {project.source && (
+                  <a
+                    className="btn btn--ghost"
+                    href={project.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -178,19 +226,15 @@ export default function Home() {
               <h2 id="experience-heading">Experience</h2>
             </div>
           </div>
-          <p className="page-lead">
-            Hands-on web development, data analytics, and team leadership across internships and
-            campus initiatives.
-          </p>
           <div className="roles">
             {roles.map((item) => (
-              <article className="card role rise" key={`${item.role}-${item.organisation}`}>
+              <article className="card role" key={`${item.role}-${item.organisation}`}>
                 <div className="role__meta">
                   <h3>{item.role}</h3>
                   <span>· {item.organisation}</span>
                   {item.period && <time>{item.period}</time>}
                 </div>
-                <p className="role__summary">{item.summary}</p>
+                {item.summary && <p className="role__summary">{item.summary}</p>}
                 {item.highlights && (
                   <ul className="role__highlights">
                     {item.highlights.map((highlight) => (
@@ -209,13 +253,11 @@ export default function Home() {
           </div>
           <div className="roles">
             {education.map((item) => (
-              <article className="card role rise" key={item.role}>
+              <article className="card role" key={item.role}>
                 <div className="role__meta">
                   <h3>{item.role}</h3>
                   <span>· {item.organisation}</span>
-                  {item.period && <time>{item.period}</time>}
                 </div>
-                <p className="role__summary">{item.summary}</p>
               </article>
             ))}
           </div>
@@ -227,7 +269,7 @@ export default function Home() {
           </div>
           <div className="skill-groups">
             {skillGroups.map((group) => (
-              <div className="card skill-group rise" key={group.title}>
+              <div className="card skill-group" key={group.title}>
                 <h3>{group.title}</h3>
                 <ul className="tags">
                   {group.items.map((item) => (
@@ -249,15 +291,9 @@ export default function Home() {
           </div>
           <span className="badge">{site.availability}</span>
         </div>
-        <p className="page-lead contact__note">
-          I am open to internships and full-time roles in web development and data analytics. The
-          fastest way to reach me is email — I usually reply within a couple of days.
-        </p>
-
         <a className="contact__mail" href={`mailto:${site.email}`}>
           {site.email}
         </a>
-
         <div className="actions">
           <CopyEmail email={site.email} />
           <a className="btn btn--ghost" href={site.github} target="_blank" rel="noopener noreferrer">
@@ -279,7 +315,6 @@ export default function Home() {
             </a>
           )}
         </div>
-
         <p className="contact__note contact__location">Based in {site.location}.</p>
       </section>
     </>

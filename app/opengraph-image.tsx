@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/data";
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name} — Data Analyst / BI & Web Developer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,23 +24,9 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 28,
+            fontSize: 30,
             fontWeight: 700,
-            letterSpacing: 4,
-            color: "#ff4fd8",
-            textTransform: "uppercase",
-          }}
-        >
-          {site.role}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 120,
-            fontWeight: 800,
-            letterSpacing: -6,
-            lineHeight: 1.05,
-            marginTop: 24,
+            color: "#c3b8e3",
           }}
         >
           {site.name}
@@ -48,12 +34,25 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 40,
-            color: "#c3b8e3",
-            marginTop: 32,
+            fontSize: 100,
+            fontWeight: 800,
+            letterSpacing: -4,
+            lineHeight: 1.1,
+            marginTop: 20,
+            color: "#ff4fd8",
           }}
         >
-          {site.tagline}
+          Data Analyst / BI
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 42,
+            color: "#f4efff",
+            marginTop: 16,
+          }}
+        >
+          Power BI · DAX · Web development
         </div>
         <div
           style={{
